@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Good Word — Exclusive Offer for Danielle's Network</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:      #E94E1B;
+      --orange-dark: #C8401A;
+      --cream:       #FDF6EF;
+      --navy:        #1C1C1C;
+      --gray:        #5A5A5A;
+      --gray-lt:     #E8E2DC;
+      --white:       #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--gray-lt);
+      margin: 0;
+    }
+
+    /* ── NAV ─────────────────────────────── */
+    .nav {
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      background: var(--white);
+    }
+    .nav__logo { height: 76px; width: auto; }
+
+    /* ── HERO ────────────────────────────── */
+    .hero {
+      background: var(--cream);
+      padding: 64px 48px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 800;
+      max-width: 700px;
+      margin: 0 auto 20px;
+      line-height: 1.15;
+    }
+
+    .hero__sub {
+      font-size: clamp(15px, 1.8vw, 17px);
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+    }
+
+    .hero__sub strong { color: var(--navy); }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn--primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn--primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-1px);
+    }
+    .btn--outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn--outline:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* ── DANIELLE QUOTE ──────────────────── */
+    .quote-section {
+      padding: 52px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .quote-section__headshot {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #5A5A5A;
+    }
+
+    .quote-section__text blockquote {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .quote-section__text cite {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    /* ── TWO-COL SECTION ─────────────────── */
+    .two-col {
+      padding: 52px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .two-col h2 {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .two-col p {
+      font-size: 15px;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+
+    .two-col p:last-child { margin-bottom: 0; }
+
+    /* ── STARTER CARD ────────────────────── */
+    .starter-section {
+      padding: 52px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .starter-section__left h2 {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .starter-section__left .price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .starter-section__left p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .starter-section__right ul {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .starter-section__right ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-lt);
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--navy);
+    }
+
+    .starter-section__right ul li:last-child { border-bottom: none; }
+
+    .check {
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .bonus-line {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray);
+      font-style: italic;
+    }
+
+    /* ── PACKAGES ────────────────────────── */
+    .packages-section {
+      padding: 52px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .packages-section h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .packages-section .sub {
+      font-style: italic;
+      color: var(--gray);
+      font-size: 15px;
+      margin-bottom: 44px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-bottom: 36px;
+      border: 1px solid var(--gray-lt);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .pkg {
+      text-align: center;
+      padding: 32px 24px;
+      border-right: 1px solid var(--gray-lt);
+    }
+
+    .pkg:last-child {
+      border-right: none;
+    }
+
+    .pkg__shape {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+      display: block;
+    }
+
+    .pkg__name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pkg__price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 2px;
+    }
+
+    .pkg__credit {
+      font-size: 12px;
+      color: #999;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pkg__subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .pkg__desc {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    /* Accordion */
+    .accordion { text-align: left; }
+    .accordion__trigger {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--navy); display: flex; align-items: center; gap: 7px; padding: 0;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .accordion__trigger .arrow { transition: transform 0.25s; display: inline-block; font-size: 10px; }
+    .accordion__trigger.open .arrow { transform: rotate(90deg); }
+    .accordion__body { display: none; margin-top: 20px; }
+    .accordion__body.open { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .accordion__item h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .accordion__item p { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+    /* ── PROOF SECTION ───────────────────── */
+    .proof-section {
+      padding: 52px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .proof-section__header {
+      margin-bottom: 36px;
+    }
+
+    .proof-section__header h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+    }
+
+    .proof-section__header p {
+      font-size: 15px;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .proof-card {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--gray-lt);
+    }
+
+    .proof-card__img-wrap {
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--cream);
+    }
+
+    /* Gradient fade — signals more content below */
+    .proof-card__img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.8));
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+
+    .proof-card:hover .proof-card__img-wrap::after,
+    .proof-card.is-panning .proof-card__img-wrap::after {
+      opacity: 0;
+    }
+
+    /* Bouncing pill hint badge */
+    .proof-card__hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Lato', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(28,28,28,0.65);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--gray-lt);
+      padding: 4px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .proof-card__hint .hint-arrow {
+      display: inline-block;
+      animation: bounce-hint 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bounce-hint {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(4px); }
+    }
+
+    .proof-card:hover .proof-card__hint,
+    .proof-card.is-panning .proof-card__hint {
+      opacity: 0;
+    }
+
+    /* Force landscape video image to overflow so it pans too */
+    .proof-card--wide img {
+      height: 380px;
+      width: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .proof-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: translateY(0);
+      transition: transform 0.4s ease;
+    }
+
+    .proof-card.is-panning img {
+      transition: transform 3.5s ease-in-out;
+    }
+
+    .proof-card__label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 12px 14px;
+      border-top: 1px solid var(--gray-lt);
+      background: var(--white);
+    }
+
+    /* ── TESTIMONIALS ────────────────────── */
+    .testimonials-section {
+      padding: 52px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .testimonials-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--orange);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .testimonial-item blockquote {
+      font-size: 15px;
+      color: var(--navy);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-item cite {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      font-style: normal;
+      display: block;
+    }
+
+    .testimonial-item cite span {
+      display: block;
+      font-weight: 400;
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    /* ── FINAL CTA ───────────────────────── */
+    .cta-section {
+      padding: 64px 48px;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .cta-section p {
+      font-size: 15px;
+      color: var(--gray);
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ──────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    footer a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    .footer__note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      font-style: italic;
+    }
+
+    /* ── RESPONSIVE ──────────────────────── */
+    @media (max-width: 700px) {
+      .nav { padding: 16px 20px; }
+      .hero { padding: 48px 20px 56px; }
+      .quote-section,
+      .two-col,
+      .starter-section,
+      .packages-section,
+      .proof-section,
+      .testimonials-section,
+      .cta-section { padding: 40px 20px; }
+      .two-col,
+      .starter-section { grid-template-columns: 1fr; gap: 24px; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .pkg { border-right: none; border-bottom: 1px solid var(--gray-lt); }
+      .pkg:last-child { border-bottom: none; }
+      .proof-grid { grid-template-columns: 1fr; gap: 16px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .accordion__body.open { grid-template-columns: 1fr; }
+      .quote-section { flex-direction: column; }
+      footer { flex-direction: column; text-align: center; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ───────────────────────────── -->
+  <nav class="nav">
+    <img src="agw-logo.svg" alt="A Good Word" class="nav__logo" />
+  </nav>
+
+  <hr />
+
+  <!-- ── HERO ──────────────────────────── -->
+  <section class="hero">
+    <p class="hero__eyebrow">Exclusive offer for Danielle's network</p>
+    <h1>Your clients have good things to say.<br>Let's make it count.</h1>
+    <p class="hero__sub">
+      Danielle Gines used A Good Word to turn past client work into
+      <strong>marketing assets she actually uses.</strong> Testimonials, case studies,
+      and video clips — all done for her. Now you can too.
+    </p>
+    <a href="#" class="btn btn--primary">Book a Free 30-Minute Call</a>
+  </section>
+
+  <hr />
+
+  <!-- ── DANIELLE QUOTE ─────────────────── -->
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="quote-section">
+      <img src="headshot-danielle.png" alt="Danielle Gines" class="quote-section__headshot" />
+      <div class="quote-section__text">
+        <blockquote>"The process was like having business development running in the background while I focused on client work."</blockquote>
+        <cite>Danielle Gines &nbsp;|&nbsp; DG Consultancy, LLC</cite>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ── WHY IT MATTERS ─────────────────── -->
+  <div class="two-col">
+    <h2>Content for Consultants Who Deliver Results</h2>
+    <div>
+      <p>You've built a consulting practice and you deliver results. But when it comes to capturing what your clients think of that work, it keeps falling to the bottom of the to-do list.</p>
+      <p>Let us handle all of it. We'll capture the stories that turn your past client wins into new business.</p>
+      <p>You focus on the work. A Good Word captures the proof.</p>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ── STARTER ────────────────────────── -->
+  <div class="starter-section">
+    <div class="starter-section__left">
+      <h2>Start with One Client:</h2>
+      <div class="price">$150</div>
+      <p>Try the Single-Client Starter — a low-pressure way to see what A Good Word can do for you.</p>
+      <a href="#" class="btn btn--outline" style="font-size:13px; padding:12px 28px;">Book a call to get started</a>
+    </div>
+    <div class="starter-section__right">
+      <ul>
+        <li><span class="check">&#10003;</span><span>One past client interview — we handle scheduling and coordination</span></li>
+        <li><span class="check">&#10003;</span><span>Complete testimonial library: quotes in multiple formats for RFPs, socials, your website, or newsletter</span></li>
+        <li><span class="check">&#10003;</span><span>Branded testimonial graphics ready to post</span></li>
+      </ul>
+      <p class="bonus-line">+ Your $150 applies as a credit toward any full package if you upgrade within 30 days.</p>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ── PACKAGES ───────────────────────── -->
+  <div class="packages-section">
+    <h2>Every client conversation becomes a package of content you can use.</h2>
+    <p class="sub">*All packages are valid for 6 months from date of purchase.</p>
+
+    <div class="packages-grid">
+      <div class="pkg">
+        <img src="shape-blob.png" alt="" class="pkg__shape" aria-hidden="true" />
+        <div class="pkg__name">A Few Good Words</div>
+        <div class="pkg__subtitle">Testimonial Package</div>
+        <div class="pkg__price">$350</div>
+        <div class="pkg__credit">With Starter credit: $200</div>
+        <p class="pkg__desc">You get a polished testimonial library for 3 clients. Each interview becomes a range of ready-to-use quotes — quick blurbs to longer testimonials — paired with branded graphics you can post, drop into proposals, or share when someone asks for references.</p>
+      </div>
+      <div class="pkg">
+        <img src="shape-pinwheel.png" alt="" class="pkg__shape" aria-hidden="true" />
+        <div class="pkg__name">The Write-Up</div>
+        <div class="pkg__subtitle">Testimonials &amp; Case Studies</div>
+        <div class="pkg__price">$650</div>
+        <div class="pkg__credit">With Starter credit: $500</div>
+        <p class="pkg__desc">Everything in the previous package, plus written case studies for the 3 clients that tell the fuller story of your work. You get assets ready for your website, your next RFP, or anywhere a potential client needs to understand not just what you do, but why it matters.</p>
+      </div>
+      <div class="pkg">
+        <img src="shape-circles.png" alt="" class="pkg__shape" aria-hidden="true" />
+        <div class="pkg__name">The Full Picture</div>
+        <div class="pkg__subtitle">Testimonials, Case Studies, &amp; Video Clips</div>
+        <div class="pkg__price">$1,200</div>
+        <div class="pkg__credit">With Starter credit: $1,050</div>
+        <p class="pkg__desc">You get the testimonial library, written case studies, and produced video clips from each of the 3 client interviews, all done for you and delivered as a library of assets. It's everything you need to show up with confidence wherever your next opportunity takes you.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr />
+
+  <!-- ── PROOF ──────────────────────────── -->
+  <div class="proof-section">
+    <div class="proof-section__header">
+      <h2>What Danielle Received</h2>
+      <p>Real deliverables from real client experiences — this is what you'll get too.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-card__img-wrap">
+          <img src="deliverable-testimonial-library.png" alt="Testimonial Library document" />
+          <div class="proof-card__hint"><span class="hint-arrow">↓</span> scroll to preview</div>
+        </div>
+        <div class="proof-card__label">Testimonial Library</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__img-wrap">
+          <img src="deliverable-testimonial.png" alt="Branded testimonial graphic for Hawwa Muhammad, Pink Trumpet" />
+          <div class="proof-card__hint"><span class="hint-arrow">↓</span> scroll to preview</div>
+        </div>
+        <div class="proof-card__label">Branded Testimonial Graphics</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card__img-wrap">
+          <img src="deliverable-casestudy.png" alt="Case study: Building Curriculum for Students in Zambia" />
+          <div class="proof-card__hint"><span class="hint-arrow">↓</span> scroll to preview</div>
+        </div>
+        <div class="proof-card__label">Written Case Studies</div>
+      </div>
+      <div class="proof-card proof-card--wide">
+        <div class="proof-card__img-wrap">
+          <img src="deliverable-video-updated.png" alt="Client Spotlight: Scottie Seawell, Leading & Governing Associates" />
+          <div class="proof-card__hint"><span class="hint-arrow">↓</span> scroll to preview</div>
+        </div>
+        <div class="proof-card__label">Client Video Clips</div>
+      </div>
+    </div>
+  </div>
+
+
+  <hr />
+
+  <!-- ── FINAL CTA ──────────────────────── -->
+  <div class="cta-section">
+    <h2>Let's talk.</h2>
+    <p>We'll discuss your work, your clients, and whether this is a good fit.</p>
+    <a href="#" class="btn btn--primary">Book a Free 30-Minute Call</a>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer>
+    <a href="https://www.agoodword.co" target="_blank">www.agoodword.co</a>
+    <p>&copy; 2025 A Good Word. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // ── PROOF CARD PAN LOGIC ──────────────────────────────
+    function getPanAmount(card) {
+      const wrap = card.querySelector('.proof-card__img-wrap');
+      const img  = card.querySelector('img');
+      return Math.max(0, img.offsetHeight - wrap.offsetHeight);
+    }
+
+    function panDown(card) {
+      const amt = getPanAmount(card);
+      if (amt > 0) {
+        card._panAmount = amt;
+        card.classList.add('is-panning');
+        card.querySelector('img').style.transform = `translateY(-${amt}px)`;
+      }
+    }
+
+    function panUp(card) {
+      card.classList.remove('is-panning');
+      card.querySelector('img').style.transform = 'translateY(0)';
+    }
+
+    // Hover
+    document.querySelectorAll('.proof-card').forEach(card => {
+      const img = card.querySelector('img');
+      if (img.complete) { /* ready */ } else { img.addEventListener('load', () => {}); }
+      card.addEventListener('mouseenter', () => panDown(card));
+      card.addEventListener('mouseleave', () => panUp(card));
+    });
+
+    // Auto-pan when proof section scrolls into view (fires once)
+    const proofSection = document.querySelector('.proof-section');
+    if (proofSection && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+
+          const cards = [...document.querySelectorAll('.proof-card')];
+
+          // Stagger: each card starts 600ms after the previous
+          cards.forEach((card, i) => {
+            setTimeout(() => {
+              panDown(card);
+              // Snap back after the pan has had time to finish
+              setTimeout(() => panUp(card), 4200);
+            }, i * 600);
+          });
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(proofSection);
+    }
+
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    }
+  </script>
+
+</body>
+</html>
